@@ -1,16 +1,62 @@
-const res= new Promise((success,reject)=>{
-    let input1=18
-    let input2=0
-    let output=(input1/input2)
-    if(input2!==0){
-        success("Result:"+ output)
+const division=(input1,input2)=>{
+    return new Promise((success, reject)=>{
+        console.log("Dividing "+input1+" by "+input2+"...")
+        let output=input1/input2;
+        if(input2!==0){
+            success("Result: " + output);
+        } else {
+            reject("Error: Division by Zero is not allowed");
+        }
+    });
+};
+
+const testDivision=async()=>{
+    try{
+        console.log(await division(18,2));
+    }catch (error){
+        console.log(error);
     }
-    else{
-        reject("Error:Division by Zero is not allowed")
+    try{
+        console.log(await division(20,4));
+    }catch (error){
+        console.log(error);
     }
-})
-res.then((data)=>{console.log(data)}).catch((data)=>{console.log(data);
-})
+    try{
+        console.log(await division(7,0));
+    }catch (error){
+        console.log(error);
+    }
+    try{
+        console.log(await division(11,5));
+    }catch (error){
+        console.log(error);
+    }
+    try{
+        console.log(await division(5,11));
+    }catch (error){
+        console.log(error);
+    }
+};
+testDivision();
+
+
+
+
+
+
+// const res= new Promise((success,reject)=>{
+//     let input1=18
+//     let input2=0
+//     let output=(input1/input2)
+//     if(input2!==0){
+//         success("Result:"+ output)
+//     }
+//     else{
+//         reject("Error:Division by Zero is not allowed")
+//     }
+// })
+// res.then((data)=>{console.log(data)}).catch((data)=>{console.log(data);
+// })
 
 
 
